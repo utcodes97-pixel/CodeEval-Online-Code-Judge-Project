@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: online-judge-worker
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:oj_rabbit}
+    password: ${SPRING_RABBITMQ_PASSWORD:oj_password}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+oj:
+  rabbitmq:
+    submission-exchange: oj.submission.exchange
+    submission-queue: oj.submission.queue
+    submission-routing-key: oj.submission.judge
+    result-queue: oj.submission.result.queue
+    result-routing-key: oj.submission.result
+    dlx-exchange: oj.submission.dlx
+    dlq: oj.submission.dlq
+  judge:
+    concurrency: ${OJ_JUDGE_CONCURRENCY:2}
+    work-dir: ${OJ_JUDGE_WORK_DIR:/tmp/oj-judge}
+    host-work-dir: ${OJ_JUDGE_HOST_WORK_DIR:/tmp/oj-judge}
+    default-cpus: ${OJ_JUDGE_DEFAULT_CPUS:1.0}
+    max-output-bytes: ${OJ_JUDGE_MAX_OUTPUT_BYTES:67108864}
+    compile-timeout-ms: ${OJ_JUDGE_COMPILE_TIMEOUT_MS:20000}
+    pids-limit: ${OJ_JUDGE_PIDS_LIMIT:128}
+    images:
+      cpp: ${JUDGE_WORKER_SANDBOX_IMAGE_CPP:oj-sandbox-cpp:latest}
+      java: ${JUDGE_WORKER_SANDBOX_IMAGE_JAVA:oj-sandbox-java:latest}
+      python: ${JUDGE_WORKER_SANDBOX_IMAGE_PYTHON:oj-sandbox-python:latest}
+
+logging:
+  level:
+    root: INFO
+    com.oj.worker: INFO

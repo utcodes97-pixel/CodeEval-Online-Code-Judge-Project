@@ -1,0 +1,35 @@
+# Java / Maven
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+mvnw
+mvnw.cmd
+hs_err_pid*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Node / React
+node_modules/
+dist/
+build/
+.eslintcache
+frontend/.env.local
+
+# Env & secrets
+.env
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+**/data/
